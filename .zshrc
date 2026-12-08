@@ -9,6 +9,7 @@ setopt PROMPT_SUBST
 
 # --- config modules ---
 source "${ZSH_ROOT}/user.sh"
+[ -f "${ZSH_ROOT}/secrets.sh" ] && source "${ZSH_ROOT}/secrets.sh"
 [ -f "${ZSH_ROOT}/custom.sh" ] && source "${ZSH_ROOT}/custom.sh"
 source "${ZSH_ROOT}/options.sh"
 source "${ZSH_ROOT}/lib/spectrum.zsh"
