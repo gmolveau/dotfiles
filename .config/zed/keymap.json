@@ -58,6 +58,9 @@
       "ctrl-shift-l": "editor::SplitSelectionIntoLines",
       "ctrl-cmd-up": "editor::MoveLineUp",
       "ctrl-cmd-down": "editor::MoveLineDown",
+      // Linux: `cmd` maps to Super, which GNOME grabs for window tiling.
+      "ctrl-shift-up": "editor::MoveLineUp",
+      "ctrl-shift-down": "editor::MoveLineDown",
     },
   },
 ]
