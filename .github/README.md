@@ -16,7 +16,7 @@ alias dotfiles='/usr/bin/git --git-dir=${HOME}/.dotfiles/ --work-tree=${HOME}'
 dotfiles config --local status.showUntrackedFiles no
 # add the git remote
 dotfiles remote add origin <git_repo_url>
-# create an empty readme
+# create an empty readme, if you use gitlab, the README file must be stored in the home.
 mkdir -p ~/.github
 touch ~/.github/README.md
 # add the files (`-f` to force add as we exclude everything)

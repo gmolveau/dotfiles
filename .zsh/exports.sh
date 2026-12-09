@@ -4,7 +4,10 @@ typeset -U path PATH
 
 # Use en_US.UTF-8 only if it's actually generated (minimal Ubuntu often lacks it),
 # otherwise fall back to C.UTF-8 to avoid setlocale warnings.
-if locale -a 2>/dev/null | grep -qiE '^en_US\.utf-?8$'; then
+# macOS always ships en_US.UTF-8, so skip the `locale -a` probe there.
+if [[ "$OSTYPE" == darwin* ]]; then
+    export LANG=en_US.UTF-8
+elif locale -a 2>/dev/null | grep -qiE '^en_US\.utf-?8$'; then
     export LANG=en_US.UTF-8
 else
     export LANG=C.UTF-8
@@ -47,9 +50,9 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     fi
     export RUBY_BIN="${HOMEBREW_PREFIX:-/usr/local}/opt/ruby/bin"
     export HOMEBREW_NO_AUTO_UPDATE=1
-    # ls colors (mirrors oh-my-zsh): BSD ls via -G, palette from LSCOLORS
+    # ls colors (mirrors oh-my-zsh): BSD ls always supports -G, palette from LSCOLORS
     export LSCOLORS="Gxfxcxdxbxegedabagacad"
-    ls -G -d . &>/dev/null && alias ls='ls -G'
+    alias ls='ls -G'
 elif [ "$(uname)" = "Linux" ]; then
     export RUBY_BIN=/usr/bin
     # ls colors (mirrors oh-my-zsh): seed LS_COLORS, then GNU ls via --color
